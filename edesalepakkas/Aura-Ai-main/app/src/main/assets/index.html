@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>AURA AI</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+    <script src="extra.js" defer></script>
+    <script src="sync.js" defer></script>
+    <script src="handsfree.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="AURA home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span><strong>AURA</strong><small>AI Assistant</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-section="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-section="assistant"><span>✦</span> AI Assistant</button>
+        <button class="nav-link" data-section="control"><span>◎</span> Robot Control</button>
+        <button class="nav-link" data-section="camera"><span>▣</span> Camera & Vision</button>
+        <button class="nav-link" data-section="follow"><span>⌖</span> Follow Me</button>
+        <button class="nav-link" data-section="come"><span>➜</span> Come to Me</button>
+        <button class="nav-link" data-section="planner"><span>◫</span> Personal Planner</button>
+        <button class="nav-link" data-section="reminders"><span>◷</span> Reminders</button>
+        <button class="nav-link" data-section="gallery"><span>▦</span> Gallery</button>
+        <button class="nav-link" data-section="music"><span>♫</span> Music</button>
+        <button class="nav-link" data-section="notifications"><span>!</span> Notifications</button>
+        <button class="nav-link" data-section="status"><span>⌁</span> Robot Status</button>
+        <button class="nav-link" data-section="settings"><span>⚙</span> Settings</button>
+        <button class="nav-link" data-section="about"><span>i</span> About AURA</button>
+      </nav>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <div class="mobile-header">
+      <button class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="brand compact" href="#home"><span class="brand-mark">A</span><strong>AURA</strong></a>
+      <button class="header-avatar" type="button" aria-label="Open settings" data-section="settings">A</button>
+    </div>
+
+    <main class="main-content" id="main-content">
+      <section class="page-section active" id="home">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow" id="today-label"></p>
+            <h1>Welcome back</h1>
+            <p class="subtitle">Your robotic assistant is ready to help.</p>
+          </div>
+          <div class="header-actions">
+            <span class="device-chip"><span class="status-dot neutral"></span> This device: <strong>Browser</strong></span>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <article class="card greeting-card">
+            <div class="greeting-copy">
+              <p class="eyebrow" id="greeting-label">GOOD MORNING</p>
+              <h2>AURA is ready</h2>
+              <p>Ask for an update, manage your day, or control the robot.</p>
+              <button class="primary-button" data-section="assistant">Talk to AURA <span>→</span></button>
+            </div>
+            <div class="aura-orb" aria-hidden="true"><span></span></div>
+          </article>
+
+          <article class="card status-card">
+            <div class="card-heading"><div><p class="eyebrow">SYSTEM</p><h3>Device status</h3></div></div>
+            <div class="status-list">
+              <div><span>Robot</span><strong id="dashboard-robot-status" class="status-neutral">Not configured</strong></div>
+              <div><span>This device</span><strong class="status-neutral">Browser</strong></div>
+              <div><span>Internet</span><strong id="dashboard-internet-status" class="status-neutral">Checking</strong></div>
+              <div><span>Camera</span><strong class="status-neutral">Preview</strong></div>
+            </div>
+          </article>
+
+          <article class="card quick-card">
+            <div class="card-heading"><div><p class="eyebrow">QUICK ACTIONS</p><h3>Robot controls</h3></div></div>
+            <div class="quick-controls">
+              <button class="quick-move" data-preview-command="forward" aria-label="Move forward">↑<small>Forward</small></button>
+              <button class="quick-move" data-preview-command="left" aria-label="Turn left">←<small>Left</small></button>
+              <button class="quick-stop" data-preview-command="stop" aria-label="Stop">■<small>Stop</small></button>
+              <button class="quick-move" data-preview-command="right" aria-label="Turn right">→<small>Right</small></button>
+              <button class="quick-move" data-preview-command="reverse" aria-label="Move backward">↓<small>Reverse</small></button>
+            </div>
+          </article>
+
+          <article class="card today-card">
+            <div class="card-heading"><div><p class="eyebrow">TODAY</p><h3>Tasks</h3></div><button class="text-button" data-section="planner">View all</button></div>
+            <div id="home-tasks" class="mini-list empty-list">No tasks scheduled</div>
+          </article>
+
+          <article class="card reminder-card">
+            <div class="card-heading"><div><p class="eyebrow">UPCOMING</p><h3>Reminders</h3></div><button class="text-button" data-section="reminders">Add new</button></div>
+            <div id="home-reminders" class="mini-list empty-list">No reminders scheduled</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="assistant">
+        <header class="page-header"><div><p class="eyebrow">VOICE & TEXT</p><h1>AI Assistant</h1><p class="subtitle">Use a command or ask AURA a question.</p></div></header>
+        <div class="assistant-layout">
+          <article class="card chat-card">
+            <div class="chat-history" id="chat-history" aria-live="polite"></div>
+            <form class="chat-form" id="chat-form">
+              <button type="button" class="mic-button" id="mic-button" aria-label="Start voice input">●</button>
+              <input id="chat-input" type="text" placeholder="Message AURA..." autocomplete="off">
+              <button type="submit" class="send-button" aria-label="Send message">↑</button>
+            </form>
+            <p id="voice-status" class="notice">Voice status: checking browser support...</p>
+            <button type="button" class="text-button clear-chat" id="clear-chat">Clear conversation</button>
+          </article>
+          <aside class="card suggestions-card">
+            <p class="eyebrow">TRY A COMMAND</p>
+            <button data-command="What can you do?">What can you do?</button>
+            <button data-command="Open robot control">Open robot control</button>
+            <button data-command="Open planner">Open planner</button>
+            <button data-command="Start Follow Me">Start Follow Me</button>
+            <button data-command="What time is it?">What time is it?</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-section" id="control">
+        <header class="page-header"><div><p class="eyebrow">MANUAL CONTROL</p><h1>Robot Control</h1><p class="subtitle">Preview controls are enabled. Real movement requires a configured robot.</p></div></header>
+        <div class="control-layout">
+          <article class="card control-card">
+            <div class="card-heading"><div><p class="eyebrow">DRIVE PAD</p><h3>Movement</h3></div><span class="pill" id="command-state">Preview stopped</span></div>
+            <div class="d-pad">
+              <button data-preview-command="forward" class="drive-button forward" aria-label="Forward">↑</button>
+              <button data-preview-command="left" class="drive-button left" aria-label="Left">←</button>
+              <button data-preview-command="stop" class="drive-button stop" aria-label="Stop">■</button>
+              <button data-preview-command="right" class="drive-button right" aria-label="Right">→</button>
+              <button data-preview-command="reverse" class="drive-button reverse" aria-label="Reverse">↓</button>
+            </div>
+            <button class="danger-button" data-preview-command="emergency">Emergency Stop</button>
+          </article>
+          <article class="card">
+            <div class="card-heading"><div><p class="eyebrow">SAFETY</p><h3>Control settings</h3></div></div>
+            <label class="field">Robot address<input id="robot-address" type="text" placeholder="Example: 192.168.4.1"></label>
+            <label class="range-field"><span><b>Speed (not available)</b><b id="speed-label">—</b></span><input id="speed-range" type="range" min="20" max="100" value="50" disabled></label>
+            <p class="notice">Commands are sent to the robot address above and stop automatically after about a second. If the robot cannot be reached the pad stays in preview. Speed control needs the ENA/ENB pins wired for PWM.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="camera">
+        <header class="page-header"><div><p class="eyebrow">VISION</p><h1>Camera & Vision</h1></div></header>
+        <div class="camera-layout">
+          <article class="card camera-card">
+            <video id="camera-preview" autoplay muted playsinline></video>
+            <div class="camera-placeholder" id="camera-placeholder"><span>▣</span><h3>Camera preview</h3><p>Start the camera to request browser permission.</p></div>
+            <div class="camera-actions"><button class="primary-button" id="start-camera">Start camera</button><button class="secondary-button" id="stop-camera">Stop camera</button><button class="secondary-button" id="take-photo">Take photo</button></div>
+          </article>
+          <article class="card"><p class="eyebrow">DETECTION STATUS</p><h3>Person detection: <strong class="status-neutral">Not implemented</strong></h3><h3>Tracking: <strong class="status-neutral">Not implemented</strong></h3><p class="notice">This view shows the browser camera only. It does not provide person detection or robot tracking yet.</p></article>
+        </div>
+      </section>
+
+      <section class="page-section" id="follow">
+        <header class="page-header"><div><p class="eyebrow">AUTONOMOUS MODE</p><h1>Follow Me</h1></div></header>
+        <article class="card feature-card"><div class="feature-icon">⌖</div><h2>Follow Me is not yet available</h2><p>Computer vision, safe person tracking, obstacle protection and robot control must be implemented and tested before this mode can move the robot.</p><div class="feature-actions"><button class="primary-button" id="follow-start">Start (not available)</button><button class="secondary-button" id="follow-stop">Stop</button></div></article>
+      </section>
+
+      <section class="page-section" id="come">
+        <header class="page-header"><div><p class="eyebrow">NAVIGATION</p><h1>Come to Me</h1></div></header>
+        <article class="card feature-card"><div class="feature-icon">➜</div><h2>Navigation is not yet available</h2><p>AURA will only execute this feature after room location, mapping and localization are implemented. The voice command can acknowledge the request, but it cannot move a robot.</p><button class="primary-button" data-command="Come to me">Say come to me</button></article>
+      </section>
+
+      <section class="page-section" id="planner">
+        <header class="page-header"><div><p class="eyebrow">YOUR DAY</p><h1>Personal Planner</h1></div></header>
+        <article class="card planner-card">
+          <div class="todo-tabs" role="tablist" aria-label="To-do filters">
+            <button class="todo-tab active" data-task-filter="today" type="button">Today's</button>
+            <button class="todo-tab" data-task-filter="upcoming" type="button">Upcoming</button>
+            <button class="todo-tab" data-task-filter="completed" type="button">Completed</button>
+            <button class="todo-tab" data-task-filter="overdue" type="button">Overdue</button>
+          </div>
+          <form id="task-form" class="inline-form">
+            <input id="task-title" type="text" required placeholder="Task title" aria-label="Task title">
+            <input id="task-date" type="date" required aria-label="Task date">
+            <select id="task-priority" aria-label="Task priority"><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select>
+            <button class="primary-button" type="submit">Add task</button>
+          </form>
+          <p class="task-progress" id="task-progress"></p>
+          <div id="task-list" class="data-list"></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="reminders">
+        <header class="page-header"><div><p class="eyebrow">NOTIFICATIONS</p><h1>Reminders</h1></div></header>
+        <article class="card reminder-form-card">
+          <form id="reminder-form" class="inline-form">
+            <input id="reminder-title" type="text" required placeholder="Reminder title" aria-label="Reminder title">
+            <input id="reminder-date" type="date" required aria-label="Reminder date">
+            <input id="reminder-time" type="time" required aria-label="Reminder time">
+            <button class="primary-button" type="submit">Add reminder</button>
+          </form>
+          <div class="reminder-alarm-controls">
+            <button class="secondary-button" id="enable-reminder-sound" type="button">Enable alarm sound</button>
+            <button class="secondary-button" id="test-reminder-alarm" type="button">Test alarm</button>
+            <span id="reminder-alarm-status" class="status-neutral">Alarm not enabled</span>
+          </div>
+          <div id="reminder-list" class="data-list"></div>
+          <p class="notice">Alarms play only while this page is open. Background alarms and reliable Android notifications require the later native Android implementation.</p>
+        </article>
+      </section>
+
+      <section class="page-section" id="music">
+        <header class="page-header"><div><p class="eyebrow">ENTERTAINMENT</p><h1>Music & Entertainment</h1></div></header>
+        <article class="card music-card"><div class="album-art">♪</div><div class="track-info"><p class="eyebrow">LOCAL AUDIO</p><h3 id="track-name">No track selected</h3><p>Select a user-provided audio file.</p></div><input id="audio-file" type="file" accept="audio/*"><audio id="audio-player" controls></audio></article>
+      </section>
+
+      <section class="page-section" id="gallery">
+        <header class="page-header"><div><p class="eyebrow">MEDIA</p><h1>Gallery</h1></div></header>
+        <article class="card gallery-card">
+          <div class="gallery-tabs">
+            <button class="gallery-tab active" data-gallery-filter="photos" type="button">Photos</button>
+            <button class="gallery-tab" data-gallery-filter="videos" type="button">Videos</button>
+          </div>
+          <input id="gallery-search" type="search" placeholder="Search saved media" aria-label="Search saved media">
+          <label class="secondary-button gallery-add">Add photos<input id="gallery-file" type="file" accept="image/*" multiple hidden></label>
+          <div id="gallery-grid" class="gallery-grid empty-list">No saved media in this browser.</div>
+          <p class="notice">Photos are stored on this device only (up to 40, resized). Video saving is not supported yet.</p>
+        </article>
+      </section>
+
+      <section class="page-section" id="notifications">
+        <header class="page-header">
+          <div><p class="eyebrow">ACTIVITY</p><h1>Notification Centre</h1></div>
+          <button class="secondary-button" id="mark-all-notifications" type="button">Mark all as read</button>
+        </header>
+        <article class="card notifications-card">
+          <div class="notification-toolbar">
+            <input id="notification-search" type="search" placeholder="Search notifications">
+            <select id="notification-filter" aria-label="Notification category">
+              <option value="All">All</option><option value="Robot">Robot</option><option value="Reminders">Reminders</option><option value="Camera">Camera</option><option value="Security">Security</option><option value="System">System</option>
+            </select>
+            <button class="text-button" id="clear-notifications" type="button">Clear all</button>
+          </div>
+          <div id="notification-list" class="notification-list"></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="status">
+        <header class="page-header"><div><p class="eyebrow">LIVE INFORMATION</p><h1>Robot Status</h1></div></header>
+        <div class="status-grid">
+          <article class="card metric-card"><span>⌁</span><p>ESP8266</p><strong id="esp-status">Checking</strong></article>
+          <article class="card metric-card"><span>◉</span><p>Motor status</p><strong>Unknown</strong></article>
+          <article class="card metric-card"><span>!</span><p>Obstacle sensor</p><strong>Not configured</strong></article>
+          <article class="card metric-card"><span>▣</span><p>Camera</p><strong id="camera-status">Preview</strong></article>
+          <article class="card metric-card"><span>⌖</span><p>Follow Me</p><strong>Disabled</strong></article>
+          <article class="card metric-card"><span>■</span><p>Emergency Stop</p><strong>Not armed</strong></article>
+        </div>
+      </section>
+
+      <section class="page-section" id="settings">
+        <header class="page-header"><div><p class="eyebrow">CONFIGURATION</p><h1>Settings</h1></div></header>
+        <div class="settings-grid">
+          <article class="card settings-card"><h3>Network</h3><label class="field">Robot address<input id="settings-robot-address" type="text" placeholder="192.168.4.1"></label></article>
+          <article class="card settings-card"><h3>AI (Gemini)</h3><label class="field">Gemini API key<input id="settings-gemini-key" type="password" autocomplete="off" placeholder="Paste your key from Google AI Studio"></label><label class="field">Model<input id="settings-gemini-model" type="text" autocomplete="off" placeholder="gemini-3.8-flash"></label><label class="field">Backend URL (optional)<input id="settings-backend-url" type="text" autocomplete="off" placeholder="http://192.168.1.10:8080"></label><p class="notice">The key is stored only on this device. Leave the backend empty to call Gemini directly.</p></article>
+          <article class="card settings-card"><h3>Voice</h3><label class="field">Speech language<select id="speech-language"><option value="en-IN">English (India)</option><option value="en-US">English (United States)</option></select></label><label class="toggle-row"><span>Speak assistant responses</span><input id="speech-toggle" type="checkbox" checked></label></article>
+          <article class="card settings-card"><h3>Permissions</h3><p class="notice">Microphone, camera and notification access is requested only after you use the relevant control.</p></article>
+          <article class="card settings-card"><h3>Application</h3><p>Version 1.0.0 · Phase 1</p></article>
+        </div>
+        <p class="save-row"><button class="primary-button" id="save-settings" type="button">Save settings</button></p>
+      </section>
+
+      <section class="page-section" id="about">
+        <header class="page-header"><div><p class="eyebrow">PROJECT</p><h1>About AURA</h1></div></header>
+        <article class="card about-card"><div class="brand-mark large">A</div><h2>AI Powered Interactive Robotic Assistant</h2><p>AURA is being developed in phases. Phase 1 provides the complete responsive dashboard, browser voice commands, text-to-speech, planner, reminders, camera preview and clearly marked robot preview controls.</p><p>Real robot motion, person detection, shared cloud synchronization and physical navigation have not been implemented or claimed as working.</p></article>
+      </section>
+    </main>
+  </body>
+</html>
